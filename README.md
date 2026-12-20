@@ -12,8 +12,8 @@
   <a href="https://github.com/Rivaldi72/lean-qa/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Rivaldi72/lean-qa/ci.yml?style=flat-square&label=CI" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3ddc97?style=flat-square" /></a>
   <a href="https://skills.sh"><img alt="skills.sh compatible" src="https://img.shields.io/badge/skills.sh-compatible-0f172a?style=flat-square" /></a>
-  <img alt="Node >= 20" src="https://img.shields.io/badge/node-%3E%3D20-334155?style=flat-square" />
-  <img alt="Python >= 3.9" src="https://img.shields.io/badge/python-%3E%3D3.9%20stdlib-334155?style=flat-square" />
+  <img alt="Node 20+" src="https://img.shields.io/badge/node-%3E%3D20-334155?style=flat-square" />
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-%3E%3D3.9%20stdlib-334155?style=flat-square" />
 </p>
 
 Zero-MCP, three-phase end-to-end QA automation skill for AI coding agents. It runs web scenarios with Playwright and mobile scenarios with Android ADB or Maestro through standard CLI scripts, writes full results to `bundle.json`, and prints byte-budgeted JSON summaries to stdout.
