@@ -1,0 +1,13 @@
+{
+  "name": "lean-qa",
+  "description": "Zero-MCP, three-phase E2E QA runner for web (Playwright) and mobile (ADB/Maestro) with compact JSON failure bundles.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Rivaldi Aliando",
+    "url": "https://github.com/Rivaldi72"
+  },
+  "homepage": "https://github.com/Rivaldi72/lean-qa",
+  "repository": "https://github.com/Rivaldi72/lean-qa",
+  "license": "MIT",
+  "skills": "./skills/"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "lean-qa",
+  "version": "1.0.0",
+  "description": "Zero-MCP, three-phase E2E QA runner for web (Playwright) and mobile (ADB/Maestro) with compact JSON failure bundles."
+}

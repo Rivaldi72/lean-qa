@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schemas/web-scenario.schema.json",
+  "name": "Example Web Smoke",
+  "baseUrl": "https://example.com",
+  "preset": "generic",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "allowedHttpStatuses": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "/",
+      "waitIdle": true
+    },
+    {
+      "action": "assert_no_overflow"
+    },
+    {
+      "action": "assert_no_broken_images"
+    },
+    {
+      "action": "assert_text",
+      "text": "Example Domain",
+      "ignoreCase": true
+    },
+    {
+      "action": "checkpoint",
+      "name": "home_smoke"
+    }
+  ]
+}

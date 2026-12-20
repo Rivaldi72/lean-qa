@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Rivaldi72/lean-qa/schemas/mobile-scenario.schema.json",
+  "title": "lean-qa Mobile Scenario",
+  "description": "Batch scenario definition executed by skills/lean-qa/scripts/mobile_qa_runner.py.",
+  "type": "object",
+  "required": ["steps"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable scenario label included in bundle.json."
+    },
+    "package": {
+      "type": "string",
+      "description": "Android application ID. Overridden by --package or QA_APP_PACKAGE."
+    },
+    "deepLinkScheme": {
+      "type": "string",
+      "description": "URI scheme prefix for deep_link steps (for example myapp://open). Overridden by --deep-link-scheme."
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["generic", "flutter", "react-native"],
+      "default": "generic",
+      "description": "Logcat matcher preset loaded from skills/lean-qa/presets/mobile-presets.json."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["action"],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "deep_link",
+            "wait_text",
+            "wait_absent",
+            "tap_text",
+            "tap_desc",
+            "tap_coords",
+            "input_text",
+            "scroll_down",
+            "scroll_up",
+            "scroll_to_text",
+            "assert_text",
+            "assert_absent",
+            "assert_notification",
+            "assert_service",
+            "back",
+            "sleep_ms",
+            "checkpoint"
+          ]
+        },
+        "route": { "type": "string" },
+        "text": { "type": "string" },
+        "desc": { "type": "string" },
+        "tapText": { "type": "string" },
+        "exact": { "type": "boolean" },
+        "hideKeyboard": { "type": "boolean" },
+        "x": { "type": "integer", "minimum": 0 },
+        "y": { "type": "integer", "minimum": 0 },
+        "maxSwipes": { "type": "integer", "minimum": 0 },
+        "timeoutSec": { "type": "number", "minimum": 0.1 },
+        "contains": { "type": "string" },
+        "present": { "type": "boolean" },
+        "foreground": { "type": "boolean" },
+        "ms": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string" }
+      }
+    }
+  }
+}

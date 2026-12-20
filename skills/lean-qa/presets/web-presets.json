@@ -1,0 +1,69 @@
+{
+  "generic": {
+    "description": "Framework-agnostic web defaults",
+    "loadingSelectors": [
+      "[aria-busy=\"true\"]",
+      "[role=\"progressbar\"]",
+      "[data-loading=\"true\"]",
+      ".loading-spinner"
+    ],
+    "scrollContainers": [
+      "[data-scrollable]",
+      ".overflow-x-auto",
+      ".table-scroll"
+    ],
+    "inspectAttributes": [
+      "data-testid",
+      "aria-label",
+      "name",
+      "id",
+      "title"
+    ]
+  },
+  "laravel-livewire": {
+    "description": "Laravel Livewire and Bootstrap loading and table conventions",
+    "loadingSelectors": [
+      "[aria-busy=\"true\"]",
+      ".spinner-border",
+      ".spinner-grow",
+      ".placeholder-glow",
+      "[wire\\:loading]:not(.d-none):not([style*=\"display: none\"])",
+      "[wire\\:loading\\.class\\.remove=\"d-none\"]:not(.d-none)"
+    ],
+    "scrollContainers": [
+      ".table-responsive",
+      ".overflow-x-auto"
+    ],
+    "inspectAttributes": [
+      "wire:click",
+      "wire:model",
+      "wire:submit",
+      "data-testid",
+      "title",
+      "name"
+    ]
+  },
+  "react-next": {
+    "description": "React and Next.js loading and scroll container conventions",
+    "loadingSelectors": [
+      "[aria-busy=\"true\"]",
+      ".skeleton",
+      ".animate-pulse",
+      "[data-nextjs-scroll-focus-boundary] [aria-busy=\"true\"]",
+      "[data-testid=\"loading\"]",
+      "[data-testid=\"spinner\"]"
+    ],
+    "scrollContainers": [
+      ".overflow-x-auto",
+      "[data-radix-scroll-area-viewport]",
+      "[data-scroll-container]"
+    ],
+    "inspectAttributes": [
+      "data-testid",
+      "data-cy",
+      "aria-label",
+      "name",
+      "id"
+    ]
+  }
+}

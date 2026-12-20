@@ -1,0 +1,22 @@
+{
+  "name": "lean-qa-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Token-frugal, zero-MCP, cross-platform E2E QA automation skill for AI coding agents",
+  "license": "MIT",
+  "author": "Rivaldi Aliando",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rivaldi72/lean-qa.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check-repo.mjs",
+    "test": "node --test tests/web_qa_runner.test.mjs",
+    "test:mobile": "python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+    "test:shell": "bash tests/test_shell_scripts.sh"
+  }
+}

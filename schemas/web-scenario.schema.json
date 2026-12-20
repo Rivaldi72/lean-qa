@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Rivaldi72/lean-qa/schemas/web-scenario.schema.json",
+  "title": "lean-qa Web Scenario",
+  "description": "Batch scenario definition executed by skills/lean-qa/scripts/web_qa_runner.mjs.",
+  "type": "object",
+  "required": ["steps"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable scenario label included in bundle.json."
+    },
+    "baseUrl": {
+      "type": "string",
+      "description": "Base URL for relative goto paths. Overridden by --base-url."
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["generic", "laravel-livewire", "react-next"],
+      "default": "generic",
+      "description": "Stack preset loaded from skills/lean-qa/presets/web-presets.json."
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "allowedHttpStatuses": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 400, "maximum": 599 },
+      "description": "Scenario-wide expected HTTP error statuses merged with each step allowlist."
+    },
+    "loadingSelectors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Override preset loadingSelectors waited on during wait_idle."
+    },
+    "scrollContainers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Override preset scrollContainers checked during assert_no_overflow."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["action"],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "goto",
+            "wait_idle",
+            "click",
+            "fill",
+            "select",
+            "press",
+            "wait_for",
+            "assert_text",
+            "assert_absent",
+            "assert_visible",
+            "assert_canvas_non_empty",
+            "assert_no_overflow",
+            "assert_no_broken_images",
+            "checkpoint"
+          ]
+        },
+        "url": { "type": "string" },
+        "waitIdle": { "type": "boolean" },
+        "selector": { "type": "string" },
+        "text": { "type": "string" },
+        "exact": { "type": "boolean" },
+        "ignoreCase": { "type": "boolean" },
+        "value": { "type": ["string", "number", "boolean"] },
+        "label": { "type": "string" },
+        "key": { "type": "string" },
+        "state": {
+          "type": "string",
+          "enum": ["visible", "hidden", "attached", "detached"]
+        },
+        "includeScrollable": { "type": "boolean" },
+        "failOnTainted": {
+          "type": "boolean",
+          "description": "Fail assert_canvas_non_empty when cross-origin taint blocks getImageData."
+        },
+        "name": { "type": "string" },
+        "fullPage": { "type": "boolean" },
+        "timeoutMs": { "type": "integer", "minimum": 1 },
+        "allowedHttpStatuses": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 400, "maximum": 599 },
+          "description": "Per-step expected HTTP error statuses merged with scenario allowedHttpStatuses."
+        }
+      }
+    }
+  }
+}

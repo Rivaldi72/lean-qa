@@ -1,0 +1,15 @@
+appId: com.example.app
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 15000
+- assertVisible: "Home"
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- takeScreenshot: "settings_screen"
+- back
+- assertVisible: "Home"

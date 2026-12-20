@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright Core and Chromium
+        run: |
+          npm install --no-save playwright-core
+          npx playwright-core install chromium
+          npx playwright-core install-deps chromium
+
+      - name: Check ShellCheck availability
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y shellcheck
+          fi
+          shellcheck --version
+
+      - name: Validate repository structure and guards
+        run: node scripts/check-repo.mjs
+
+      - name: Run web runner tests
+        run: node --test tests/web_qa_runner.test.mjs
+
+      - name: Run mobile runner unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run shell script checks
+        run: bash tests/test_shell_scripts.sh
+
+      - name: Validate SVG banners
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('docs/assets/banner-dark.svg'); ET.parse('docs/assets/banner-light.svg'); print('SVG_OK')"

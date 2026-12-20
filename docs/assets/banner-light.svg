@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="lean-qa: three-phase zero-MCP QA runner for web and mobile">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#bg-light)" />
+  <rect x="1" y="1" width="1198" height="298" rx="15" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+  <!-- Subtle left accent bar -->
+  <rect x="48" y="64" width="4" height="172" rx="2" fill="#0f9f6e" />
+
+  <!-- Title and tagline -->
+  <text x="72" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="56" font-weight="700" fill="#0f172a" letter-spacing="-1">lean-qa</text>
+  <text x="72" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#334155">Zero-MCP batch QA runner for web and mobile.</text>
+  <text x="72" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#475569">Playwright  /  ADB  /  Maestro  /  Strict JSON byte budgets</text>
+
+  <!-- Three-phase pipeline cards on right -->
+  <!-- Phase 1 -->
+  <g transform="translate(560, 74)">
+    <rect width="178" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="18" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">PHASE 1</text>
+    <text x="18" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Inspect</text>
+    <text x="18" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#475569">DOM / UI XML</text>
+    <rect x="18" y="112" width="84" height="24" rx="4" fill="#ecfdf5" stroke="#0f9f6e" stroke-width="1" />
+    <text x="60" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#047857">&lt; 2 KB JSON</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M746 150 L768 150 M761 143 L768 150 L761 157" fill="none" stroke="#0f9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Phase 2 -->
+  <g transform="translate(776, 74)">
+    <rect width="178" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="18" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">PHASE 2</text>
+    <text x="18" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Batch Run</text>
+    <text x="18" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#475569">1 CLI invocation</text>
+    <rect x="18" y="112" width="106" height="24" rx="4" fill="#ecfdf5" stroke="#0f9f6e" stroke-width="1" />
+    <text x="71" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#047857">0 LLM tokens</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M962 150 L984 150 M977 143 L984 150 L977 157" fill="none" stroke="#0f9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Phase 3 -->
+  <g transform="translate(992, 74)">
+    <rect width="160" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="18" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">PHASE 3</text>
+    <text x="18" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Triage</text>
+    <text x="18" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#475569">bundle.json</text>
+    <rect x="18" y="112" width="88" height="24" rx="4" fill="#ecfdf5" stroke="#0f9f6e" stroke-width="1" />
+    <text x="62" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#047857">&lt; 4 KB JSON</text>
+  </g>
+
+  <!-- Footer meta -->
+  <text x="72" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#475569">bundle.json written to disk  |  screenshots on failure or checkpoint only</text>
+</svg>

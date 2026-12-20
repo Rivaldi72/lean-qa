@@ -1,0 +1,66 @@
+{
+  "generic": {
+    "description": "Framework-agnostic Android logcat patterns",
+    "layout_overflow_patterns": [
+      "layout overflow",
+      "TextView.*truncated"
+    ],
+    "framework_error_patterns": [
+      "IllegalStateException",
+      "NullPointerException",
+      "ActivityNotFoundException"
+    ],
+    "http_error_patterns": [
+      "(?:OkHttp|Retrofit|HttpURLConnection|HttpException|status(?:Code)?|Response)\\b[^0-9\\n]{0,40}\\b([45]\\d{2})\\b"
+    ],
+    "crash_patterns": [
+      "FATAL EXCEPTION",
+      "AndroidRuntime",
+      "ANR in "
+    ]
+  },
+  "flutter": {
+    "description": "Flutter engine, widget tree, and Dart HTTP client logcat patterns",
+    "layout_overflow_patterns": [
+      "RenderFlex overflow(?:ed)?",
+      "overflowed by [0-9.]+ pixels"
+    ],
+    "framework_error_patterns": [
+      "EXCEPTION CAUGHT BY",
+      "FlutterError",
+      "Unhandled Exception",
+      "setState\\(\\) called after dispose"
+    ],
+    "http_error_patterns": [
+      "(?:Dio(?:Exception|Error)?|HttpException|status(?:Code)?|Response)\\b[^0-9\\n]{0,40}\\b([45]\\d{2})\\b"
+    ],
+    "crash_patterns": [
+      "FATAL EXCEPTION",
+      "AndroidRuntime",
+      "ANR in ",
+      "F/flutter"
+    ]
+  },
+  "react-native": {
+    "description": "React Native, Hermes, and JS runtime logcat patterns",
+    "layout_overflow_patterns": [
+      "VirtualizedLists should never be nested",
+      "yoga layout.*overflow"
+    ],
+    "framework_error_patterns": [
+      "ReactNativeJS.*\\b(?:Error|TypeError|ReferenceError)\\b",
+      "Invariant Violation",
+      "Unhandled JS Exception",
+      "ExceptionsManager"
+    ],
+    "http_error_patterns": [
+      "(?:AxiosError|fetch|HttpException|status(?:Code)?|Response)\\b[^0-9\\n]{0,40}\\b([45]\\d{2})\\b"
+    ],
+    "crash_patterns": [
+      "FATAL EXCEPTION",
+      "AndroidRuntime",
+      "ANR in ",
+      "Fatal signal"
+    ]
+  }
+}

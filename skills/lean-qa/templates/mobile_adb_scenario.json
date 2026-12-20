@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schemas/mobile-scenario.schema.json",
+  "name": "Example Mobile Smoke (ADB)",
+  "package": "com.example.app",
+  "deepLinkScheme": "myapp://open",
+  "preset": "generic",
+  "steps": [
+    {
+      "action": "deep_link",
+      "route": "home"
+    },
+    {
+      "action": "wait_text",
+      "text": "Home",
+      "timeoutSec": 15
+    },
+    {
+      "action": "checkpoint",
+      "name": "mobile_home"
+    },
+    {
+      "action": "tap_text",
+      "text": "Settings",
+      "exact": false
+    },
+    {
+      "action": "wait_text",
+      "text": "Settings",
+      "timeoutSec": 10
+    },
+    {
+      "action": "assert_text",
+      "text": "Settings",
+      "exact": false
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "wait_text",
+      "text": "Home",
+      "timeoutSec": 10
+    }
+  ]
+}

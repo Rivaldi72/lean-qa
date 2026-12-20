@@ -1,0 +1,14 @@
+qa-artifacts/
+*.png
+*.webp
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+auth.json
+storage-state.json
+.env
+.env.*
+!.env.example
+.private-denylist

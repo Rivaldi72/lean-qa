@@ -1,0 +1,20 @@
+{
+  "name": "lean-qa",
+  "owner": {
+    "name": "Rivaldi Aliando",
+    "url": "https://github.com/Rivaldi72"
+  },
+  "metadata": {
+    "description": "Token-frugal E2E QA runners for web and mobile without MCP server overhead.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "lean-qa",
+      "source": "./",
+      "description": "Three-phase inspect, batch execution, and failure bundle triage for Playwright, ADB, and Maestro.",
+      "version": "1.0.0",
+      "category": "testing"
+    }
+  ]
+}
