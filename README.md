@@ -16,7 +16,7 @@
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-%3E%3D3.9%20stdlib-334155?style=flat-square" />
 </p>
 
-Zero-MCP, three-phase end-to-end QA automation skill for AI coding agents. It runs web scenarios with Playwright and mobile scenarios with Android ADB or Maestro through standard CLI scripts, writes full results to `bundle.json`, and prints byte-budgeted JSON summaries to stdout.
+Zero-MCP, three-phase end-to-end QA automation skill for AI coding agents. It runs web scenarios with Playwright and mobile scenarios with Android ADB or Maestro via CLI scripts. Runners write full results to `bundle.json` and print byte-budgeted JSON summaries to stdout.
 
 Click-by-click agent loops burn context reading DOM dumps and screenshots after every tap. `lean-qa` moves interaction loops into deterministic batch runners and reserves LLM tokens for scenario authoring and failure triage.
 
@@ -135,6 +135,33 @@ Core runners default to `generic` with zero framework-specific selectors. Opt in
 | Mobile | `react-native` | `skills/lean-qa/presets/mobile-presets.json` | VirtualizedList warnings, `Unhandled JS Exception`, Axios/fetch HTTP errors |
 
 Scenario files validate against [schemas/web-scenario.schema.json](schemas/web-scenario.schema.json) and [schemas/mobile-scenario.schema.json](schemas/mobile-scenario.schema.json).
+
+## Lean QA Pro (Optional Extended Edition)
+
+The MIT edition in this repo stays complete, open-source, and free for core Playwright, Android ADB, and Maestro workflows. Lean QA Pro is an optional paid extension for teams that need virtual-device orchestration, APK preflight checks, failure traces, and merged CI reporting.
+
+### MIT v1.0.0 vs Pro v1.0.0
+
+| Capability | MIT v1.0.0 (this repo) | Pro v1.0.0 (optional) |
+| :--- | :--- | :--- |
+| Web runner (`web_qa_runner.mjs`) | `14` core actions + read-only `--storage-state` | `16` actions (`mock_route`, `assert_api`) + atomic `0600` `--save-storage-state`, `--trace-on-failure`, redacted `--har-on-failure` (`content: omit`), inline report flags |
+| Mobile virtual devices & iOS | Android USB / manual emulator | `mobile_vdevice.sh` (headless Android AVD warm boot + GPU fallback + dynamic iOS Simulator lifecycle) + `maestro_run.sh` (`ios_sim.log` sidecar, `--env-file`/`-e` overrides, ownership-safe `--shutdown-vdevice`) |
+| Android clean state (`mobile_qa_runner.py`) | `17` actions (manual install/reset) | `20` actions adding `install_apk`, `clear_state`, and `grant_permissions` (strict validation + `stderr` failure detection) |
+| APK preflight gate | Manual trial and error | `apksim_preflight.sh` (offline 32 MB zip-bomb-safe streaming scan detecting 7 blockers: Flutter, React Native, Unity, Firebase/GMS, WebView, HLS streaming, 32-bit-only ABI) |
+| CI & triage reporting | `bundle.json` + PNGs (JUnit only via Maestro) | Zero-dependency `report_builder.mjs` merging Web, Android, and iOS into JUnit XML + one-file offline HTML triage report (Dev/QA role views, deduplicated screenshots, copyable bug Markdown) + GitHub Actions template |
+| Dual-role playbooks & templates | `3` core playbooks + `3` templates | `7` playbooks (Developer Pre-Push 15 to 60s, QA Sign-Off 1 to 5m, 4-Tier Pyramid, Reporting/CI) + `8` schema-validated templates |
+
+### When MIT is enough
+
+Stick with MIT if you test locally on a physical Android phone or an already booted emulator. MIT also covers basic Playwright smoke checks where `bundle.json` and screenshots are enough for triage.
+
+### When Pro pays for itself
+
+Pro saves engineering time when CI runs headless Android AVDs or iOS Simulators alongside web checks. It also pays off when flaky failures need Playwright traces, redacted HAR logs, APK preflight checks, and one offline HTML triage report.
+
+[View Lean QA Pro on Agensi.io ($14 one-time)](https://www.agensi.io/r/ALISCALE?to=/skills/lean-qa-pro&utm_source=github_readme)
+
+Disclosure: Lean QA Pro is my own product. This link includes my Agensi creator referral code. It earns an extra affiliate commission if you sign up for a new Agensi account at no extra cost to you.
 
 ## Troubleshooting
 
